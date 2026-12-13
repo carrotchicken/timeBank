@@ -1,0 +1,129 @@
+/**
+ * 移动端适配（≤768px）
+ * 设计思路：单栏布局 + 抽屉式侧边导航 + 表格横向滚动 + 表单纵向排列 + 弹窗自适应
+ * 老年人用户在手机上打开即可正常使用，所有功能保持与桌面端一致。
+ */
+
+@media (max-width: 768px) {
+  /* ---------- 全局基础 ---------- */
+  html, body {
+    -webkit-text-size-adjust: 100%;
+  }
+  .el-main {
+    padding: 10px !important;
+  }
+  .el-card {
+    overflow-x: auto;               /* 卡片内表格等超宽内容改为横向滚动 */
+    margin-bottom: 12px;
+  }
+  .el-card__body {
+    padding: 12px !important;
+  }
+
+  /* ---------- 表格：横向滚动，避免挤压变形 ---------- */
+  .el-table {
+    min-width: 560px;
+  }
+  .el-dialog .el-table {
+    min-width: 460px;
+  }
+  .el-table th.el-table__cell,
+  .el-table td.el-table__cell {
+    padding: 8px 0;
+  }
+
+  /* ---------- 弹窗：自适应屏幕宽度 ---------- */
+  .el-dialog {
+    width: 94vw !important;
+    max-width: 94vw;
+    margin-top: 5vh !important;
+  }
+  .el-dialog__body {
+    max-height: 66vh;
+    overflow-y: auto;
+    overflow-x: auto;
+  }
+  .el-message-box {
+    width: 90vw !important;
+    max-width: 90vw;
+  }
+
+  /* ---------- 表单：标签置顶，输入框占满宽度 ---------- */
+  .el-form-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .el-form-item__label {
+    width: auto !important;
+    justify-content: flex-start;
+    text-align: left !important;
+    padding: 0 0 4px 0 !important;
+    line-height: 1.4;
+  }
+  .el-form-item__content {
+    margin-left: 0 !important;
+  }
+  .el-form-item__content .el-input,
+  .el-form-item__content .el-select,
+  .el-form-item__content .el-date-editor,
+  .el-form-item__content .el-input-number,
+  .el-form-item__content .el-textarea {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  .el-input-number .el-input__inner {
+    text-align: left;
+  }
+
+  /* ---------- 工具栏：自动换行，控件占满整行 ---------- */
+  .toolbar-row {
+    flex-wrap: wrap;
+  }
+  .toolbar-row > .el-input,
+  .toolbar-row > .el-select,
+  .toolbar-row > .el-input-number,
+  .toolbar-row > .el-button {
+    width: 100% !important;
+  }
+  .toolbar-row > .el-radio-group {
+    margin-left: 0 !important;
+    width: 100%;
+    display: flex;
+  }
+  .toolbar-row > .el-radio-group .el-radio-button {
+    flex: 1;
+  }
+  .tabs {
+    margin-left: 0 !important;
+  }
+
+  /* ---------- 卡片头部：标题与操作按钮换行 ---------- */
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .head-row,
+  .toolbar .row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* ---------- 标签、按钮：触控友好 ---------- */
+  .el-button {
+    min-height: 36px;
+  }
+  .el-button--small {
+    min-height: 30px;
+  }
+
+  /* ---------- 描述列表：允许横向滚动（部分页面已按屏幕切换单列） ---------- */
+  .el-descriptions {
+    overflow-x: auto;
+  }
+
+  /* ---------- 老年人适老化：关键数字与正文略放大 ---------- */
+  .balance-num, .stat-num, .ov-num {
+    font-size: 26px !important;
+  }
+}

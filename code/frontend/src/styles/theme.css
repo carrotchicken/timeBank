@@ -1,0 +1,23 @@
+/**
+ * 系统主题与显示偏好基础样式
+ * - --tb-bg：页面底色（由主题切换设置）
+ * - 主色沿用 Element Plus 的 --el-color-primary 系列变量（由 preferences.ts 覆盖）
+ */
+:root {
+  --tb-bg: #f4f7fc;
+}
+
+body {
+  background-color: var(--tb-bg, #f4f7fc);
+  transition: background-color .25s ease;
+}
+
+/* 内容区透明，让页面底色透出；卡片保持白色 */
+.el-main {
+  background: transparent;
+}
+
+/* 主题切换时给主要容器加轻微过渡 */
+.el-button, .el-tag, .el-menu-item, .el-card, .el-input__wrapper, .el-select__wrapper {
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}

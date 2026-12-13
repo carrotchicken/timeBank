@@ -1,0 +1,41 @@
+# ---------- 依赖与构建产物 ----------
+code/backend/.venv/
+code/frontend/node_modules/
+code/frontend/dist/
+
+# ---------- Python 缓存 ----------
+**/__pycache__/
+*.py[cod]
+*.pyo
+
+# ---------- 运行时上传文件 ----------
+code/backend/media/
+
+# ---------- 本地环境变量与密钥（不要提交） ----------
+.env
+.env.*
+!.env.example
+code/frontend/.env.local
+
+# ---------- IDE / 编辑器 ----------
+.idea/
+.vscode/
+
+# ---------- 日志与临时文件 ----------
+*.log
+*.tmp
+
+# ---------- 数据库备份 / 导出 ----------
+code/database/backup_*/
+code/database/*.bak
+code/database/*.dump
+
+# ---------- 操作系统文件 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- docx 目录只保留两份设计文档 ----------
+/docx/*
+!/docx/接口设计文档.md
+!/docx/数据库设计文档.md
