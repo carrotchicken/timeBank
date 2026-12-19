@@ -20,6 +20,7 @@ code/frontend/.env.local
 # ---------- IDE / 编辑器 ----------
 .idea/
 .vscode/
+CLAUDE.md
 
 # ---------- 日志与临时文件 ----------
 *.log
